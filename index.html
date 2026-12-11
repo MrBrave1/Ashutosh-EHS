@@ -1,713 +1,180 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Ashutosh Kumar Singh | HSE Safety Professional</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-  <style>
-    /* ── VARIABLES ─────────────────────────────── */
-    :root {
-      --ink: #0f1117;
-      --bg: #525659;
-      --accent: #b83a08;
-      --accent2: #e09a64;
-      --steel: #1e2d3d;
-      --muted: #6b7280;
-      --line: #d4cfc6;
-      --card: #ffffff;
-      --highlight: #fff4ed;
-      --sidebar-w: 165pt;
-    }
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ashutosh Kumar Singh - EHS Manager / EHS Officer Resume</title>
+<style>
+  :root { --ink:#1a1a1a; --navy:#1e2d3d; --accent:#b83a08; --muted:#555; --line:#cfcfcf; }
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family: Calibri, Arial, Helvetica, sans-serif; color:var(--ink); background:#525659; padding:20px 10px; line-height:1.4; }
+  .page { width:210mm; margin:0 auto; background:#fff; padding:12mm 14mm; box-shadow:0 8px 24px rgba(0,0,0,.3); }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  /* Header: name + contact left, photo right (single reading order for ATS) */
+  header { display:flex; justify-content:space-between; align-items:center; gap:14px; padding-bottom:8px; border-bottom:2px solid var(--navy); }
+  header h1 { font-size:22pt; color:var(--navy); line-height:1.1; }
+  .title { font-size:11pt; font-weight:700; color:var(--accent); margin:3px 0 6px; }
+  .contact { font-size:9.5pt; color:var(--muted); }
+  .contact span { display:block; }
+  .contact a { color:var(--navy); text-decoration:none; }
+  .photo { width:30mm; height:36mm; flex-shrink:0; border:1px solid var(--line); overflow:hidden; background:#e8e8e8; }
+  .photo img { width:100%; height:100%; object-fit:cover; object-position:center top; display:block; }
 
-    /* ── SCREEN BODY ───────────────────────────── */
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 100vh;
-      padding: 24px 12px;
-    }
+  h2 { font-size:11pt; color:var(--navy); text-transform:uppercase; letter-spacing:.04em; border-bottom:1px solid var(--line); padding-bottom:2px; margin:11px 0 5px; }
+  p, li { font-size:9.5pt; }
+  ul { padding-left:15px; }
+  li { margin-bottom:2px; }
 
-    /* ── ATS HIDDEN META ───────────────────────── */
-    .ats-meta {
-      position: absolute; left: -9999px;
-      width: 1px; height: 1px; overflow: hidden;
-    }
+  .skills { columns:2; column-gap:18px; list-style:square; }
+  .skills li { break-inside:avoid; }
 
-    /* ── PAGE SHELL ────────────────────────────── */
-    .page {
-      width: 210mm;
-      height: 297mm; /* Strict A4 Height */
-      background: var(--card);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-      display: grid;
-      grid-template-columns: var(--sidebar-w) 1fr;
-      overflow: hidden; /* Prevents anything from spilling out */
-      animation: fadeUp .6s cubic-bezier(.16,1,.3,1) both;
-    }
-    @keyframes fadeUp {
-      from { opacity:0; transform:translateY(16px); }
-      to   { opacity:1; transform:translateY(0); }
-    }
+  .job { margin-bottom:8px; break-inside:avoid; }
+  .job-head { display:flex; justify-content:space-between; gap:8px; align-items:baseline; }
+  .job-title { font-size:10.5pt; font-weight:700; }
+  .dates { font-size:9.5pt; color:var(--muted); white-space:nowrap; }
+  .company { font-size:10pt; font-weight:600; color:var(--navy); }
+  .project { font-size:9pt; color:var(--muted); font-style:italic; margin-bottom:2px; }
 
-    /* ══════════════════════════════════════════════
-       SIDEBAR
-    ══════════════════════════════════════════════ */
-    .sidebar {
-      background: var(--steel);
-      color: #dde5ed;
-      display: flex;
-      flex-direction: column;
-    }
+  .edu-row { display:flex; justify-content:space-between; gap:8px; font-size:9.5pt; margin-bottom:2px; }
+  .edu-row b { font-weight:700; }
 
-    /* Photo */
-    .photo-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1/1;
-      overflow: hidden;
-      background: #111c28;
-      flex-shrink: 0;
-    }
-    .photo-wrap img {
-      width: 100%; height: 100%;
-      object-fit: cover; object-position: center top;
-      filter: grayscale(15%) contrast(1.05);
-      display: block;
-    }
-    .photo-fade {
-      position: absolute; bottom:0; left:0; right:0; height:30px;
-      background: linear-gradient(to top, var(--steel), transparent);
-    }
-
-    /* Name block */
-    .sb-name {
-      padding: 10pt 12pt 6pt;
-      border-bottom: 1px solid rgba(255,255,255,0.07);
-    }
-    .sb-name h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 13.5pt;
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.15;
-      letter-spacing: -0.01em;
-    }
-    .sb-name .jobtitle {
-      margin-top: 2pt;
-      font-size: 5.5pt;
-      font-weight: 600;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-      color: var(--accent2);
-    }
-
-    .sb-sec {
-      padding: 6pt 10pt;
-      border-bottom: 1px solid rgba(255,255,255,0.055);
-    }
-    .sb-sec:last-child { border-bottom: none; flex: 1; }
-
-    .sb-lbl {
-      font-size: 5pt;
-      font-weight: 600;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-      color: var(--accent2);
-      margin-bottom: 4pt;
-      display: flex;
-      align-items: center;
-      gap: 5pt;
-    }
-    .sb-lbl::after {
-      content: '';
-      flex: 1; height: 1px;
-      background: rgba(224,154,100,.22);
-    }
-
-    /* Contact items */
-    .ci {
-      display: flex;
-      align-items: flex-start;
-      gap: 4pt;
-      margin-bottom: 3.5pt;
-      font-size: 6.5pt;
-      color: #bfccd8;
-      line-height: 1.3;
-    }
-    .ci svg { flex-shrink:0; margin-top:1pt; opacity:.65; width: 8px; height: 8px; }
-    .ci a { color: var(--accent2); text-decoration:none; }
-    .ci a:hover { text-decoration:underline; }
-
-    /* Skill tags */
-    .stag {
-      display: inline-block;
-      background: rgba(255,255,255,0.07);
-      border: .5px solid rgba(255,255,255,0.12);
-      border-radius: 2px;
-      padding: 1.5pt 4pt;
-      font-size: 5.5pt;
-      color: #bfccd8;
-      margin: 1.5pt 1.5pt 0 0;
-      font-family: 'DM Mono', monospace;
-    }
-
-    /* Education items */
-    .edu { margin-bottom: 4.5pt; }
-    .edu .deg  { font-size: 6.2pt; color: #dde5ed; font-weight: 500; line-height: 1.2; }
-    .edu .inst { font-size: 5.5pt; color: var(--accent2); margin-top:1pt; }
-    .edu .yr   { font-size: 5pt; color: #8fa3b8; font-family:'DM Mono',monospace; margin-top:1pt; }
-
-    /* Language bars */
-    .lang-row { margin-bottom: 3pt; }
-    .lang-top { display: flex; justify-content: space-between; margin-bottom: 1.5pt; }
-    .lang-name { font-size: 6.5pt; color: #dde5ed; }
-    .lang-lvl  { font-size: 5.5pt; color: #8fa3b8; font-style:italic; }
-    .lang-bar  { height: 2px; background: rgba(255,255,255,0.09); border-radius: 2px; overflow: hidden; }
-    .lang-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-      border-radius: 2px;
-    }
-
-    /* Personal grid */
-    .pers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3pt 5pt; }
-    .pd .pd-lbl { font-size: 4.5pt; text-transform:uppercase; letter-spacing:.09em; color:#8fa3b8; }
-    .pd .pd-val { font-size: 6pt; color:#bfccd8; margin-top:1pt; }
-
-    /* ══════════════════════════════════════════════
-       MAIN
-    ══════════════════════════════════════════════ */
-    .main {
-      padding: 10pt 12pt 8pt;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-
-    /* Top bar */
-    .top-bar { display: flex; align-items: center; gap: 6pt; margin-bottom: 4pt; }
-    .jobcode {
-      font-family: 'DM Mono', monospace;
-      font-size: 5.5pt;
-      color: var(--accent);
-      background: var(--highlight);
-      border: .5px solid #f0c09a;
-      border-radius: 2px;
-      padding: 1.5pt 5pt;
-      letter-spacing:.06em;
-      white-space: nowrap;
-    }
-    .top-line { flex:1; height:1px; background: linear-gradient(90deg, var(--accent), transparent); }
-
-    /* Summary */
-    .summary {
-      background: var(--highlight);
-      border-left: 2.5px solid var(--accent);
-      padding: 4.5pt 8pt;
-      border-radius: 0 3px 3px 0;
-      margin-bottom: 5pt;
-    }
-    .summary p { font-size: 6.5pt; line-height: 1.5; color: #3d3028; text-align: justify; }
-
-    /* Section Headers */
-    .sec-head { display: flex; align-items: center; gap: 5pt; margin-bottom: 3.5pt; margin-top: 3pt; }
-    .sec-head h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 8.5pt;
-      font-weight: 700;
-      color: var(--steel);
-      letter-spacing: -.01em;
-      white-space: nowrap;
-    }
-    .sec-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
-    .sec-line { flex:1; height:1px; background: var(--line); }
-
-    /* Experience card */
-    .xcard {
-      border: .8px solid var(--line);
-      border-radius: 3px;
-      background: #fafaf8;
-      padding: 4.5pt 7pt; 
-      margin-bottom: 3.5pt;
-      position: relative;
-    }
-    .xcard:last-child { margin-bottom: 0; }
-    .xcard::before {
-      content:'';
-      position:absolute;
-      left:0; top:5pt; bottom:5pt;
-      width:2.5px;
-      background: var(--accent);
-      border-radius:0 2px 2px 0;
-      opacity:0;
-      transition:opacity .2s;
-    }
-    .xcard:hover::before { opacity:1; }
-
-    .xtop {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 3pt;
-      margin-bottom: 1.5pt;
-    }
-    .xrole {
-      font-size: 7.5pt;
-      font-weight: 600;
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 4pt;
-    }
-    .xdur {
-      font-family: 'DM Mono', monospace;
-      font-size: 4.8pt;
-      color: var(--accent);
-      background: var(--highlight);
-      padding: 1.5pt 4pt;
-      border-radius: 2px;
-      white-space: nowrap;
-    }
-    .xcmp  { font-size: 6.5pt; font-weight: 600; color: var(--steel); margin-bottom: 1.5pt; }
-    .xproj { font-size: 5.5pt; color: var(--muted); margin-bottom: 2.5pt; font-style: italic; line-height: 1.35; }
-
-    /* Current badge */
-    .cbadge {
-      display: inline-flex;
-      align-items: center;
-      gap: 2.5pt;
-      font-size: 4.5pt;
-      font-weight: 600;
-      letter-spacing:.09em;
-      text-transform:uppercase;
-      color: #15803d;
-      background: #dcfce7;
-      border: .5px solid #86efac;
-      border-radius: 10pt;
-      padding: 1pt 4.5pt;
-    }
-    .cbadge::before {
-      content:'';
-      width:3.5px; height:3.5px;
-      border-radius:50%;
-      background:#15803d;
-      animation: pulse 1.5s infinite;
-    }
-    @keyframes pulse {
-      0%,100%{ opacity:1; transform:scale(1); }
-      50%    { opacity:.5; transform:scale(.75); }
-    }
-
-    /* Responsibility list */
-    .rlist {
-      list-style: none;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5pt;
-    }
-    .rlist.two-col { grid-template-columns: 1fr 1fr; gap: 1.5pt 10pt; }
-    .rlist li {
-      font-size: 5.8pt;
-      color: #333333;
-      line-height: 1.4;
-      display: flex;
-      align-items: flex-start;
-      gap: 3pt;
-    }
-    .rlist li::before {
-      content: '▸';
-      color: var(--accent);
-      flex-shrink: 0;
-      font-size: 4.5pt;
-      margin-top: 1.5pt;
-    }
-
-    /* Strengths/Interests */
-    .itags { display:flex; flex-wrap:wrap; gap:3pt; margin-bottom: 3pt; }
-    .itag {
-      display:flex;
-      align-items:center;
-      gap:2pt;
-      background: var(--highlight);
-      border: .5px solid #f0c09a;
-      border-radius: 12pt;
-      padding: 1.5pt 5pt;
-      font-size: 5.2pt;
-      color: #6b4226;
-    }
-
-    /* Footer */
-    .rfooter {
-      margin-top: auto; /* Pushes footer to the bottom naturally without overflowing */
-      padding-top: 4pt;
-      border-top: .8px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .rfooter .place { font-size: 5.2pt; color:var(--muted); }
-    .rfooter .sign  { font-family:'Playfair Display',serif; font-size: 7.5pt; color: var(--steel); font-style: italic; }
-
-    /* ══════════════════════════════════════════════
-       PRINT — A4 exact
-    ══════════════════════════════════════════════ */
-    @media print {
-      @page { size: A4 portrait; margin: 0; }
-
-      html, body {
-        width: 210mm;
-        height: 297mm;
-        overflow: hidden;
-        background: white;
-        padding: 0; margin: 0;
-      }
-      body { display: block; }
-
-      .page {
-        width: 210mm !important;
-        height: 297mm !important;
-        min-height: unset;
-        box-shadow: none;
-        animation: none;
-        overflow: hidden;
-      }
-
-      * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-
-      .ats-meta { display: none !important; }
-      .xcard { break-inside: avoid; }
-    }
-
-    /* ══════════════════════════════════════════════
-       RESPONSIVE — TABLET & MOBILE
-    ══════════════════════════════════════════════ */
-    @media screen and (max-width: 820px) {
-      body { padding: 0; }
-      .page { width: 100%; height: auto; min-height: unset; grid-template-columns: 200px 1fr; box-shadow: none; }
-    }
-    @media screen and (max-width: 600px) {
-      body { padding: 0; background: #fff; }
-      .page { display: flex; flex-direction: column; height: auto; }
-      .photo-wrap { aspect-ratio: 16/7; max-height: 150px; }
-      .sb-name h1 { font-size: 18pt; }
-      .sb-name .jobtitle { font-size: 8pt; }
-      .sb-lbl { font-size: 8pt; }
-      .ci { font-size: 9.5pt; }
-      .stag { font-size: 8.5pt; padding: 4pt 8pt; }
-      .edu .deg { font-size: 10pt; }
-      .edu .inst { font-size: 9pt; }
-      .edu .yr { font-size: 8pt; }
-      .lang-name { font-size: 10pt; }
-      .lang-lvl { font-size: 8pt; }
-      .pd .pd-lbl { font-size: 8pt; }
-      .pd .pd-val { font-size: 9.5pt; }
-      .main { padding: 14pt; }
-      .top-bar { margin-bottom: 0; }
-      .jobcode { font-size: 8.5pt; }
-      .summary p { font-size: 9pt; line-height: 1.5; }
-      .sec-head h2 { font-size: 12pt; }
-      .xcard { margin-bottom: 10pt; }
-      .xrole { font-size: 11pt; }
-      .xcmp  { font-size: 10pt; }
-      .xproj { font-size: 8.5pt; }
-      .xdur  { font-size: 8pt; }
-      .rlist.two-col { grid-template-columns: 1fr; }
-      .rlist li { font-size: 8.5pt; margin-bottom: 3pt; }
-      .itag { font-size: 9pt; padding: 4pt 10pt; }
-      .rfooter .place { font-size: 8.5pt; }
-      .rfooter .sign  { font-size: 11pt; }
-      .sb-sec { padding: 12pt 16pt; }
-    }
-  </style>
+  @media screen and (max-width:820px) {
+    body { padding:0; background:#fff; }
+    .page { width:100%; padding:16px; box-shadow:none; }
+    .skills { columns:1; }
+  }
+  @media screen and (max-width:520px) {
+    header { flex-direction:column-reverse; align-items:flex-start; }
+    .job-head, .edu-row { flex-direction:column; gap:0; }
+  }
+  @media print {
+    @page { size:A4 portrait; margin:10mm 0; }
+    body { background:#fff; padding:0; }
+    .page { width:210mm; box-shadow:none; padding:0 14mm; margin:0; }
+    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+</style>
 </head>
 <body>
-
-<!-- ATS hidden metadata -->
-<div class="ats-meta" aria-hidden="true">
-  <p>Name: Ashutosh Kumar Singh</p>
-  <p>Job Title: HSE Safety Officer | EHS Professional</p>
-  <p>Job Code: SIO/EHS</p>
-  <p>Email: ashu7424961432@gmail.com</p>
-  <p>Phone: 9973531728</p>
-  <p>Location: Barauli, Gopalganj, Bihar | Current: J&K, India</p>
-  <p>Total Experience: 7 years in EHS/HSE</p>
-  <p>Current Employer: Apco Infratech – Safety Officer, Jammu Katra Road Project</p>
-  <p>Certifications: IOSH Managing Safely, First Aid Certified, Fire Safety</p>
-  <p>Skills: Safety Management, Risk Assessment, Incident Investigation, Work Permit System, Toolbox Talks, Emergency Response, EHS Training, Root Cause Analysis, Hot Work, Confined Space, Height Work, First Aid, MS Office, MS Excel, PowerPoint, JSA, HIRA, Scaffolding Inspection, Lifting Operations.</p>
-</div>
-
 <div class="page">
 
-  <!-- ════ SIDEBAR ════ -->
-  <aside class="sidebar">
-
+  <header>
     <div>
-      <div class="photo-wrap">
-        <img src="image.jpg"
-             alt="Ashutosh Kumar Singh – HSE Safety Officer"
-             onerror="this.src='https://ui-avatars.com/api/?name=Ashutosh+Kumar+Singh&size=400&background=1e2d3d&color=e09a64&bold=true&font-size=0.34'"/>
-        <div class="photo-fade"></div>
-      </div>
-
-      <div class="sb-name">
-        <h1>Ashutosh<br/>Kumar Singh</h1>
-        <div class="jobtitle">HSE / EHS Safety Officer</div>
+      <h1>Ashutosh Kumar Singh</h1>
+      <div class="title">EHS Manager | EHS Officer | HSE Officer</div>
+      <div class="contact">
+        <span>Phone: 9973531728</span>
+        <span>Email: <a href="mailto:ashu7424961432@gmail.com">ashu7424961432@gmail.com</a></span>
+        <span>Location: Jammu &amp; Kashmir, India (open to relocation across India)</span>
+        <span>Permanent address: Barauli, Gopalganj, Bihar</span>
       </div>
     </div>
-
-    <div class="sb-sec">
-      <div class="sb-lbl">Contact</div>
-      <div class="ci">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        Barauli, Gopalganj, Bihar
-      </div>
-      <div class="ci">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.82a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .99h3a2 2 0 012 1.72c.128 1.002.366 1.987.71 2.94a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.15-1.15a2 2 0 012.11-.45c.953.344 1.938.582 2.94.71A2 2 0 0122 16.92z"/></svg>
-        9973531728
-      </div>
-      <div class="ci">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        <a href="mailto:ashu7424961432@gmail.com">ashu7424961432@gmail.com</a>
-      </div>
-      <div class="ci">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
-        J&amp;K, India (Current)
-      </div>
+    <div class="photo">
+      <img src="image.jpg" alt="Ashutosh Kumar Singh"
+           onerror="this.src='https://ui-avatars.com/api/?name=Ashutosh+Kumar+Singh&size=400&background=1e2d3d&color=e09a64&bold=true&font-size=0.34'"/>
     </div>
+  </header>
 
-    <div class="sb-sec">
-      <div class="sb-lbl">Core Skills</div>
-      <span class="stag">JSA / HIRA</span>
-      <span class="stag">Risk Assessment</span>
-      <span class="stag">Incident Investigation</span>
-      <span class="stag">Work Permit System</span>
-      <span class="stag">Scaffolding Safety</span>
-      <span class="stag">Lifting Operations</span>
-      <span class="stag">Emergency Response</span>
-      <span class="stag">Safety Audits</span>
-      <span class="stag">EHS Training</span>
-      <span class="stag">Hot/Confined Space</span>
-      <span class="stag">Height Work Safety</span>
-      <span class="stag">Root Cause Analysis</span>
-      <span class="stag">Environmental EHS</span>
-      <span class="stag">MS Office/Excel</span>
-    </div>
+  <h2>Professional Summary</h2>
+  <p>EHS / HSE professional with 7 years of experience in high-risk infrastructure: extradosed bridge, airport, high-rise and hill-road flyover projects. Skilled in risk assessment (HIRA/JSA), Permit-to-Work, incident investigation with root cause analysis, safety audits, contractor safety management and emergency preparedness. Holds an Advanced Diploma in Industrial Safety, a B.Sc. in HSE and IOSH Managing Safely. Has worked with large clients including Adani and leading contractors, and is seeking an EHS Manager / EHS Officer role with a multinational organisation to drive zero-harm performance and regulatory compliance.</p>
 
-    <div class="sb-sec">
-      <div class="sb-lbl">Education &amp; Certs</div>
-      <div class="edu"><div class="deg">IOSH Managing Safely</div><div class="inst">Institution of Occ. Safety & Health</div><div class="yr">Certified Professional</div></div>
-      <div class="edu"><div class="deg">First Aid & CPR Certified</div><div class="inst">Authorized Training Center</div><div class="yr">Valid Certification</div></div>
-      <div class="edu"><div class="deg">B.Sc. (HSE)</div><div class="inst">Annamalai University</div><div class="yr">2022 · 63%</div></div>
-      <div class="edu"><div class="deg">B.A. in Geography</div><div class="inst">YBN University</div><div class="yr">2021</div></div>
-      <div class="edu"><div class="deg">Diploma – HSE</div><div class="inst">NIFS Patna (Annamalai Univ.)</div><div class="yr">2019</div></div>
-      <div class="edu"><div class="deg">Intermediate (BSEB)</div><div class="yr">2016 · 60%</div></div>
-      <div class="edu"><div class="deg">Matriculation (CBSE)</div><div class="yr">2014 · 87.4%</div></div>
-    </div>
+  <h2>Core Competencies</h2>
+  <ul class="skills">
+    <li>EHS Management Systems (ISO 45001 / ISO 14001 aligned)</li>
+    <li>Hazard Identification &amp; Risk Assessment (HIRA), JSA</li>
+    <li>Permit-to-Work: Hot Work, Confined Space, Work at Height</li>
+    <li>Incident Investigation &amp; Root Cause Analysis (RCA)</li>
+    <li>Internal Safety Audits, Inspections &amp; Compliance Reviews</li>
+    <li>Contractor &amp; Subcontractor Safety Management</li>
+    <li>Emergency Response Planning &amp; Mock Drills</li>
+    <li>Scaffolding Inspection &amp; Lifting Operations Safety</li>
+    <li>Fire Safety &amp; First Aid Programme Management</li>
+    <li>EHS Induction, Toolbox Talks &amp; Training</li>
+    <li>Environmental Compliance &amp; Waste Management</li>
+    <li>Statutory EHS Records, Reporting &amp; Legal Compliance</li>
+    <li>MS Office (Word, Excel, PowerPoint)</li>
+  </ul>
 
-    <div class="sb-sec">
-      <div class="sb-lbl">Languages</div>
-      <div class="lang-row">
-        <div class="lang-top"><span class="lang-name">English</span><span class="lang-lvl">Read · Write · Speak</span></div>
-        <div class="lang-bar"><div class="lang-fill" style="width:80%"></div></div>
-      </div>
-      <div class="lang-row">
-        <div class="lang-top"><span class="lang-name">Hindi</span><span class="lang-lvl">Read · Write · Speak</span></div>
-        <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
-      </div>
-    </div>
+  <h2>Work Experience</h2>
 
-    <div class="sb-sec">
-      <div class="sb-lbl">Personal</div>
-      <div class="pers-grid">
-        <div class="pd"><div class="pd-lbl">Date of Birth</div><div class="pd-val">12 Dec 1998</div></div>
-        <div class="pd"><div class="pd-lbl">Gender</div><div class="pd-val">Male</div></div>
-        <div class="pd"><div class="pd-lbl">Nationality</div><div class="pd-val">Indian</div></div>
-        <div class="pd"><div class="pd-lbl">Marital Status</div><div class="pd-val">Married</div></div>
-        <div class="pd" style="grid-column:1/-1"><div class="pd-lbl">Father's Name</div><div class="pd-val">Anil Singh</div></div>
-      </div>
-    </div>
+  <div class="job">
+    <div class="job-head"><span class="job-title">Safety Officer</span><span class="dates">Feb 2026 – Present</span></div>
+    <div class="company">Apco Infratech</div>
+    <div class="project">Jammu–Katra Road Project including Flyover Structure (hill area), J&amp;K</div>
+    <ul>
+      <li>Conduct daily safety inspections for flyover erection, deep excavation, hill cutting and work-at-height activities.</li>
+      <li>Enforce PPE, hard barricading and Permit-to-Work compliance across all active work zones.</li>
+      <li>Monitor movement of heavy earth-moving equipment on steep terrain and coordinate traffic management plans.</li>
+      <li>Deliver toolbox talks and specialised training on fall protection and emergency response.</li>
+    </ul>
+  </div>
 
-  </aside>
+  <div class="job">
+    <div class="job-head"><span class="job-title">Safety Officer</span><span class="dates">Apr 2025 – Jul 2025</span></div>
+    <div class="company">JLN Infra Projects</div>
+    <div class="project">Residential High-Rise (MIVAN construction), Bengaluru, Karnataka</div>
+    <ul>
+      <li>Led safety oversight of MIVAN formwork, concreting, tower cranes and passenger hoists.</li>
+      <li>Implemented edge protection, safety nets and fall-prevention monitoring across high-rise work zones.</li>
+      <li>Prepared JSA and HIRA for critical lifts and conducted periodic emergency mock drills.</li>
+      <li>Maintained HSE documentation, led incident investigations and ensured timely closure of audit observations.</li>
+    </ul>
+  </div>
 
-  <!-- ════ MAIN ════ -->
-  <main class="main">
+  <div class="job">
+    <div class="job-head"><span class="job-title">HSE Officer</span><span class="dates">Jul 2024 – Jan 2025</span></div>
+    <div class="company">Dormakaba India (payroll: RASPL)</div>
+    <div class="project">E-Gate installation, New Terminal Building, Guwahati International Airport (client: Adani)</div>
+    <ul>
+      <li>Managed HSE compliance for mechanical and electrical installation in a live, high-security airport terminal.</li>
+      <li>Coordinated with airport security and operations teams to avoid disruption during critical phases.</li>
+      <li>Enforced Hot Work and Work at Height permit systems in enclosed public areas.</li>
+      <li>Conducted safety orientation for specialist vendor teams handling sensitive automated equipment.</li>
+    </ul>
+  </div>
 
-    <div>
-      <div class="top-bar">
-        <div class="top-line"></div>
-      </div>
+  <div class="job">
+    <div class="job-head"><span class="job-title">EHS Supervisor</span><span class="dates">Jul 2021 – Jul 2024</span></div>
+    <div class="company">SP Singla Constructions Pvt. Ltd.</div>
+    <div class="project">Extradosed PSC Bridge over River Brahmaputra, Guwahati (approx. ₹2,800 Cr project)</div>
+    <ul>
+      <li>Led on-site EHS compliance for a ₹2,800 Cr mega bridge project with a large multi-trade workforce.</li>
+      <li>Monitored marine safety, barge operations and heavy lifting during deep-water river piling.</li>
+      <li>Investigated accidents using Root Cause Analysis (RCA) and tracked corrective and preventive actions.</li>
+      <li>Delivered safety induction and training to 500+ workers and engineers.</li>
+    </ul>
+  </div>
 
-      <div class="summary">
-        <p>Results-driven EHS/HSE professional with <strong>7 years of progressive experience</strong> across high-risk bridge construction, civil infrastructure, and airport projects. Proven track record in fostering a proactive safety culture, ensuring strict regulatory compliance, and aligning contractor operations with global HSE standards. Dedicated to maintaining <strong>zero-accident records</strong> through rigorous hazard identification, comprehensive permit-to-work systems, and precise risk management.</p>
-      </div>
-    </div>
+  <div class="job">
+    <div class="job-head"><span class="job-title">Safety Supervisor</span><span class="dates">Jul 2019 – Jul 2021</span></div>
+    <div class="company">Harsh Construction Pvt. Ltd.</div>
+    <div class="project">New Domestic Building, ATC Tower and Fire Station, Kolhapur Airport</div>
+    <ul>
+      <li>Supervised daily safety inspections across concurrent airport construction zones (ATC, terminal, fire station).</li>
+      <li>Set up fire safety measures including temporary hydrant network and evacuation routes.</li>
+      <li>Ran the site first aid programme, health camps and worker hygiene inspections.</li>
+      <li>Issued and monitored work permits for excavation, scaffolding and structural steel work.</li>
+    </ul>
+  </div>
 
-    <!-- EXPERIENCE -->
-    <div class="sec">
-      <div class="sec-head">
-        <div class="sec-dot"></div>
-        <h2>Work Experience</h2>
-        <div class="sec-line"></div>
-      </div>
+  <h2>Education</h2>
+  <div class="edu-row"><span><b>Advanced Diploma in Industrial Safety</b></span><span></span></div>
+  <div class="edu-row"><span><b>B.Sc. (Health, Safety &amp; Environment)</b>, Annamalai University</span><span>2022</span></div>
+  <div class="edu-row"><span><b>B.A. (Geography)</b>, YBN University</span><span>2021</span></div>
+  <div class="edu-row"><span><b>Diploma in HSE</b>, NIFS Patna (Annamalai University)</span><span>2019</span></div>
+  <div class="edu-row"><span><b>Intermediate</b>, BSEB</span><span>2016</span></div>
+  <div class="edu-row"><span><b>Matriculation</b>, CBSE</span><span>2014</span></div>
 
-      <!-- Apco Infratech – Current -->
-      <div class="xcard">
-        <div class="xtop">
-          <div class="xrole">Safety Officer <span class="cbadge">Current</span></div>
-          <div class="xdur">Feb 2026 – Present</div>
-        </div>
-        <div class="xcmp">Apco Infratech</div>
-        <div class="xproj">📍 Jammu–Katra Road Project including Flyover Structure (Hill Area), J&amp;K</div>
-        <ul class="rlist">
-          <li>Conducting daily safety inspections for flyover erection, deep excavation, hill-cutting, and work-at-height activities.</li>
-          <li>Ensuring 100% compliance with PPE, hard barricading, and Permit-to-Work (PTW) systems across active zones.</li>
-          <li>Monitoring safe movement of heavy earth-moving equipment on steep terrains and coordinating traffic safety plans.</li>
-          <li>Delivering targeted toolbox talks (TBT) and specialized training on fall protection and emergency response.</li>
-        </ul>
-      </div>
+  <h2>Certifications</h2>
+  <ul>
+    <li>IOSH Managing Safely</li>
+    <li>First Aid &amp; CPR Certified</li>
+    <li>Fire Safety Training</li>
+  </ul>
 
-      <!-- JLN Infra Projects -->
-      <div class="xcard">
-        <div class="xtop">
-          <div class="xrole">Safety Officer</div>
-          <div class="xdur">April 2025 – July 2025</div>
-        </div>
-        <div class="xcmp">JLN Infra Projects</div>
-        <div class="xproj">📍 Residential High-Rise Building (MIVAN Construction), Bengaluru, Karnataka</div>
-        <ul class="rlist">
-          <li>Led safety oversight for MIVAN formwork assembly, concrete pouring, tower cranes, and passenger hoists.</li>
-          <li>Implemented rigorous edge protection, safety nets, and fall prevention monitoring for high-rise zones.</li>
-          <li>Prepared JSA and HIRA for critical lifting operations and organized periodic safety mock drills.</li>
-          <li>Maintained HSE documentation, led incident investigations, and ensured rapid closure of audit observations.</li>
-        </ul>
-      </div>
+  <h2>Languages &amp; Personal Details</h2>
+  <p><b>Languages:</b> English (read, write, speak); Hindi (read, write, speak). &nbsp;<b>Nationality:</b> Indian.</p>
 
-      <!-- Dormakaba -->
-      <div class="xcard">
-        <div class="xtop">
-          <div class="xrole">HSE Officer</div>
-          <div class="xdur">Jul 2024 – Jan 2025</div>
-        </div>
-        <div class="xcmp">Dormakaba India (Payroll: RASPL)</div>
-        <div class="xproj">📍 Installation of E-Gate – New Terminal Building, Guwahati International Airport (Client: Adani)</div>
-        <ul class="rlist">
-          <li>Managed strict HSE compliance for high-security airport terminal mechanical and electrical installations.</li>
-          <li>Liaised with airport security and operations to ensure zero disruption during critical operational phases.</li>
-          <li>Enforced stringent Hot Work and Height Work permit systems in enclosed public terminal areas.</li>
-          <li>Conducted safety orientation programs for specialized vendor teams handling delicate automated equipment.</li>
-        </ul>
-      </div>
-
-      <!-- SP Singla -->
-      <div class="xcard">
-        <div class="xtop">
-          <div class="xrole">EHS Supervisor</div>
-          <div class="xdur">Jul 2021 – Jul 2024</div>
-        </div>
-        <div class="xcmp">SP Singla Constructions Pvt. Ltd.</div>
-        <div class="xproj">📍 Extra-dosed PSC Bridge over River Brahmaputra, S. ↔ N. Guwahati · ₹2300–2800 Cr</div>
-        <ul class="rlist">
-          <li>Spearheaded on-site EHS compliance for a ₹2,800 Cr mega bridge project with a massive multi-trade workforce.</li>
-          <li>Monitored marine safety protocols, barge operations, and heavy lifting during deep-water river piling.</li>
-          <li>Conducted thorough accident investigations utilizing Root Cause Analysis (RCA) techniques.</li>
-          <li>Delivered comprehensive safety induction and education programs for 500+ daily wage workers and engineers.</li>
-        </ul>
-      </div>
-
-      <!-- Harsh Construction -->
-      <div class="xcard">
-        <div class="xtop">
-          <div class="xrole">Safety Supervisor</div>
-          <div class="xdur">Jul 2019 – Jul 2021</div>
-        </div>
-        <div class="xcmp">Harsh Construction Pvt. Ltd.</div>
-        <div class="xproj">📍 New Domestic Bldg, ATC Tower & Fire Station – Kolhapur Airport</div>
-        <ul class="rlist">
-          <li>Supervised daily site safety inspections across concurrent airport construction zones (ATC, Terminal, Fire).</li>
-          <li>Implemented strict fire safety protocols, including temporary fire hydrant networks and evacuation routes.</li>
-          <li>Managed the site first aid program, health monitoring camps, and hygiene inspections for workers.</li>
-          <li>Authorized and actively monitored daily work permits for excavation, scaffolding, and structural steel works.</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- CORE RESPONSIBILITIES -->
-    <div class="sec">
-      <div class="sec-head">
-        <div class="sec-dot"></div>
-        <h2>Core EHS Competencies & Responsibilities</h2>
-        <div class="sec-line"></div>
-      </div>
-      <ul class="rlist two-col">
-        <li>Preparation of JSA, HIRA, and safe operating procedures.</li>
-        <li>Implementation of rigid Permit-to-Work (PTW) systems.</li>
-        <li>Conducting detailed safety audits and compliance reviews.</li>
-        <li>Accident/Incident investigation via Root Cause Analysis.</li>
-        <li>Contractor and subcontractor safety performance evaluation.</li>
-        <li>Execution of emergency mock drills and evacuation plans.</li>
-        <li>Scaffolding inspection and heavy lifting safety oversight.</li>
-        <li>Delivering toolbox talks, inductions, and EHS training.</li>
-        <li>Environmental compliance and site waste management.</li>
-        <li>Monitoring Hot Work, Confined Space, and Height safety.</li>
-        <li>Maintaining statutory EHS records, reports, and registers.</li>
-        <li>Designing and promoting site safety reward programs.</li>
-      </ul>
-    </div>
-
-    <!-- STRENGTHS & INTERESTS -->
-    <div class="sec">
-      <div class="sec-head">
-        <div class="sec-dot"></div>
-        <h2>Strengths &amp; Interests</h2>
-        <div class="sec-line"></div>
-      </div>
-      <div class="itags">
-        <div class="itag">⚡ Analytical Problem Solver</div>
-        <div class="itag">⏱ Crisis Management</div>
-        <div class="itag">🎙 Public Speaking & Training</div>
-        <div class="itag">🤝 Cross-functional Team Player</div>
-        <div class="itag">🎵 Music</div>
-        <div class="itag">🎨 Sketching</div>
-        <div class="itag">🏅 Outdoor Sports</div>
-      </div>
-    </div>
-
-    <!-- FOOTER -->
-    <div class="rfooter">
-      <div class="place">📍 J&amp;K, India &nbsp;·&nbsp; Date: July 2026</div>
-      <div class="sign">Ashutosh Kumar Singh</div>
-    </div>
-
-  </main>
 </div>
-
-<script>
-  const cards = document.querySelectorAll('.xcard');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        e.target.style.animation = `cardIn .4s cubic-bezier(.16,1,.3,1) ${i*0.06}s both`;
-        io.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.05 });
-  cards.forEach(c => io.observe(c));
-
-  const s = document.createElement('style');
-  s.textContent = `@keyframes cardIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }`;
-  document.head.appendChild(s);
-</script>
 </body>
 </html>
